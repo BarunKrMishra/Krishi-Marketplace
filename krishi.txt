@@ -1,0 +1,87 @@
+Farmer-Consumer Marketplace Project Documentation
+Introduction
+This document covers the Farmer-Consumer marketplace project, a platform designed to allow farmers to list their grains, raw materials, and produce, while providing consumers the ability to contact them, negotiate prices, and purchase products. The project aims to provide a user-friendly experience for both farmers and consumers, with a focus on simplicity and accessibility.
+Core Concept
+Problem: Farmers struggle with middlemen and poor market access, leading to low prices and inefficient transactions. Consumers and small businesses (restaurants, kiranas) need easy access to fresh raw materials at better prices. Solution: A marketplace where farmers can list crops, raw materials, and products, and consumers can chat, share details, and make purchases directly.
+User Roles
+1. Farmer (Seller): Creates listings for crops or produce, interacts with buyers, and manages listings.
+2. Buyer (Consumer): Searches for produce, contacts farmers, and makes purchases.
+3. Admin: Manages the platform, approves listings, and handles reported content.
+MVP Features
+1. Authentication: Mobile number OTP login for both farmers and buyers.
+2. Profiles: Basic profiles for farmers and buyers with necessary details (name, contact, location).
+3. Listings: Farmers can post crops, raw materials, and products with images, quantity, price, and location.
+4. Search & Filters: Buyers can search and filter listings based on crop type, price, and location.
+5. Chat: In-app messaging between farmers and buyers.
+6. Admin Panel: Admins can manage listings, handle reports, and approve/reject listings.
+User Stories
+1. Farmer Role:
+   - As a farmer, I want to post a crop for sale with details like crop name, quantity, price, and image.
+   - As a farmer, I want to mark a crop as sold once it’s no longer available.
+   - As a farmer, I want to manage my crop listings easily (edit or delete).
+   - As a farmer, I want to receive messages from buyers.
+
+2. Buyer Role:
+   - As a buyer, I want to search for crops by name, location, price, and quantity.
+   - As a buyer, I want to contact farmers via in-app messaging.
+   - As a buyer, I want to save listings and view them later.
+
+3. Admin Role:
+   - As an admin, I want to approve or reject listings submitted by farmers.
+   - As an admin, I want to manage and review reported listings.
+Database Schema
+1. Users Table (Farmers + Buyers):
+- user_id (PK)
+- name
+- role (farmer/buyer)
+- phone_number
+- location (district, state)
+- profile_image
+
+2. Listings Table (Farmer’s Crop Listings):
+- listing_id (PK)
+- user_id (FK, references Users)
+- crop_name
+- quantity
+- price_per_unit
+- image_urls (JSON Array)
+- location
+- status (active/sold/expired)
+- delivery_method (buyer pick-up, farmer delivery)
+
+3. Messages Table (Farmer-Buyer Conversations):
+- message_id (PK)
+- listing_id (FK, references Listings)
+- sender_id (FK, references Users)
+- receiver_id (FK, references Users)
+- message_content
+- timestamp
+
+4. Saved Listings Table (For Buyers to save listings):
+- saved_id (PK)
+- user_id (FK, references Users)
+- listing_id (FK, references Listings)
+- timestamp
+
+5. Reports Table (For suspicious listings or users):
+- report_id (PK)
+- listing_id (FK, references Listings)
+- user_id (FK, references Users)
+- reason
+- timestamp
+API Endpoints
+1. POST /api/listings/create: Create a new crop listing (Farmer)
+2. GET /api/listings/my-listings/{user_id}: View all listings posted by the farmer
+3. PATCH /api/listings/{listing_id}/sold: Mark a listing as sold (Farmer)
+4. GET /api/listings/search: Search crops based on filters (Buyer)
+5. POST /api/messages/create: Send a message to a farmer (Buyer)
+6. PATCH /api/listings/{listing_id}/approve: Admin approves a listing
+7. GET /api/reports: Admin views all reports on suspicious content
+
+Screen Flow
+1. Onboarding / Home Screen: Mobile number OTP login. Option to select role (Farmer or Buyer).
+2. Farmer Dashboard: Option to post a new crop listing, view current listings, and manage messages.
+3. Post Crop: Form to input crop details (name, price, quantity, image, location, delivery).4. Buyer Dashboard: Options to search crops, view saved listings, and manage messages.
+5. Search Listings: Filters to search crops based on name, price, quantity, and location.
+6. Listing Details: View crop details, contact farmer via chat, and save listing.
+7. Chat: Messaging between farmer and buyer.
